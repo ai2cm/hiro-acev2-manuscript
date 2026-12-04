@@ -1,3 +1,5 @@
+# Source: ai2cm/ace@e88e02e90:configs/experiments/2026-04-27-ace2som-xshield-tuning/tune-xshield-10yr-control.yaml
+# Run as Beaker experiment 01KWJ1ZPN2TS7S6P5S2CHQ5HKT; wandb ai2cm/ace2som-xshield-tuning/dezt7vnr; checkpoint dataset 01KWMYV98Q79G2FNY3CE95N2NG
 experiment_dir: /results
 save_checkpoint: true
 validate_using_ema: true
@@ -11,13 +13,13 @@ inference:
   loader:
     start_indices:
       times:
-      - '2015-01-01T00:00:00'
+      - '2014-01-01T00:00:00'
       #- '2014-02-15T00:00:00'
-      - '2015-04-01T00:00:00'
+      - '2014-04-01T00:00:00'
       #- '2014-05-15T00:00:00'
-      - '2015-07-01T00:00:00'
+      - '2014-07-01T00:00:00'
       #- '2014-08-15T00:00:00'
-      - '2015-10-01T00:00:00'
+      - '2014-10-01T00:00:00'
       #- '2014-11-15T00:00:00'
     dataset:
       data_path: /climate-default/
@@ -43,8 +45,7 @@ train_loader:
       file_pattern: 2026-07-01-X-SHiELD-AMIP-1deg-8layer-11yr.zarr
       engine: zarr
       subset:
-        start_time: '2015-01-01'
-        #stop_time: '2023-12-31'
+        stop_time: '2022-12-31'
 validation:
   loader:
     batch_size: 64
@@ -55,8 +56,8 @@ validation:
       file_pattern: 2026-07-01-X-SHiELD-AMIP-1deg-8layer-11yr.zarr
       engine: zarr
       subset:
-        start_time: '2014-01-01'
-        stop_time: '2014-07-01'
+        start_time: '2023-01-01'
+        stop_time: '2023-07-01'
 optimization:
   enable_automatic_mixed_precision: false
   lr: 0.0001
