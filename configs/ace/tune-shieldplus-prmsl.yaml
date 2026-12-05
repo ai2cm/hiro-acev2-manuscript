@@ -1,3 +1,5 @@
+# Source: ai2cm/ace@1cbbade21:configs/experiments/2026-04-27-ace2som-xshield-tuning/tune-shieldplus-prmsl.yaml
+# Run as Beaker experiment 01KV5ZF1ZVRVYQT6ZZ3JC1436B; wandb ai2cm/ace2som-xshield-tuning/9qg78tmq; checkpoint dataset 01KV5ZF269W3T9WPVENGEWZZYW
 experiment_dir: /results
 save_checkpoint: true
 validate_using_ema: true
@@ -7,8 +9,8 @@ ema:
 max_epochs: 40
 inference:
   - name: 1xC02
-    n_forward_steps: 1460
-    forward_steps_in_memory: 20
+    n_forward_steps: 7300
+    forward_steps_in_memory: 10
     loader:
       start_indices:
         times:

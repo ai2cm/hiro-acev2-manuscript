@@ -1,0 +1,58 @@
+# Source: ai2cm/ace@cb78796d5:configs/experiments/2026-04-27-ace2som-xshield-tuning/downscaling/ace2s-shieldplus-tc-tracks-10yr.yaml
+# Run as Beaker experiment 01KY030FCTNWFAQXX6BNF52QZ6 (HiRO-ACE along every 6-hourly point of the
+# ACE2S rollout's TC tracks, 1163 events). Reduced here to the one event used in Fig. 11 and 16.
+# The run wrote to experiment_dir below; the figure scripts read the copy under
+# /climate-default/2026-08-03-hiro-ace-v2-outputs/2026-07-16-ace2s-shieldplus-tuned-xshield-downscaled-tc-tracks-10yr.
+experiment_dir: /climate-default/home/annak/2026-07-16-ace2s-shieldplus-tuned-xshield-downscaled-tc-tracks-10yr
+model:
+  denoising_expert_configs:
+    - checkpoint_config:
+        checkpoint_path: /checkpoints_low_sigma/best.ckpt
+        rename:
+          eastward_wind_at_ten_meters: UGRD10m
+          northward_wind_at_ten_meters: VGRD10m
+      sigma_min: 0.005
+      sigma_max: 200.0
+    - checkpoint_config:
+        checkpoint_path: /checkpoints_high_sigma/best.ckpt
+        rename:
+          eastward_wind_at_ten_meters: UGRD10m
+          northward_wind_at_ten_meters: VGRD10m
+      sigma_min: 200.0
+      sigma_max: 2000.0
+  num_diffusion_generation_steps: 18
+  churn: 0.0
+data:
+  coarse:
+    - data_path: /climate-default/home/annak/2026-07-06-ace2s-shieldplus-tuned-xshield
+      file_pattern: output_6hourly_predictions_ic0000.zarr
+      engine: zarr
+      subset:
+        start: 0
+        stop: 8
+  batch_size: 4
+  num_data_workers: 0
+  strict_ensemble: false
+  lat_extent:
+    start: 0
+    stop: 16
+  lon_extent:
+    start: 0
+    stop: 16
+logging:
+  log_to_screen: true
+  log_to_wandb: false
+  log_to_file: true
+  project: ace-downscaling
+  entity: ai2cm
+events:
+- name: north_atlantic_000_20210918T18
+  n_samples: 8
+  date: 2021-09-18T18:00
+  save_generated_samples: true
+  lat_extent:
+    start: 6.459777000000001
+    stop: 22.459777000000003
+  lon_extent:
+    start: 293.5
+    stop: 309.5

@@ -1,3 +1,7 @@
+# Source: ai2cm/ace@ff9af27f3:configs/experiments/2026-04-14-noise-schedule-moe/train-prmsl-multivar-high-sigma-oversample-tropics.yaml
+# Run as Beaker experiment 01KRGZT4PGD6RF76C6492AXD28; wandb ai2cm/multivariate-downscaling/27yr47jc; checkpoint dataset 01KRGZT4X2QCW2RFH7WN7X8BYA
+# Field names updated to the current ai2cm/ace API: tropical_oversampling
+# {lat_threshold: 30, multiplier: 8} -> region_sampling (same sampling: |lat| <= 30 weighted 8x).
 log_loss_vs_noise: true
 region_sampling:
   lat_interval:
@@ -8,6 +12,8 @@ static_inputs:
   HGTsfc: /climate-default/2025-09-25-downscaling-data-X-SHiELD-AMIP-downscaling/3km.zarr
   land_fraction: /climate-default/2025-11-19-X-SHiELD-AMIP-downscaling-land-fraction/3km/land_fraction.zarr
 model:
+  loss_weights:
+    noise_weight_exponent: 0.75
   use_amp_bf16: true
   out_names:
   - eastward_wind_at_ten_meters
@@ -39,18 +45,18 @@ model:
     type: unet_diffusion_song_v2
   normalization:
     coarse:
-      global_means_path: /climate-default/2025-09-25-downscaling-data-X-SHiELD-AMIP-downscaling/stats/100km/centering-20260514.nc
-      global_stds_path: /climate-default/2025-09-25-downscaling-data-X-SHiELD-AMIP-downscaling/stats/100km/scaling-full-field-20260514.nc
+      global_means_path: /climate-default/2025-09-25-downscaling-data-X-SHiELD-AMIP-downscaling/stats/100km/centering-20260407.nc
+      global_stds_path: /climate-default/2025-09-25-downscaling-data-X-SHiELD-AMIP-downscaling/stats/100km/scaling-full-field-20260407.nc
     fine:
-      global_means_path: /climate-default/2025-09-25-downscaling-data-X-SHiELD-AMIP-downscaling/stats/3km/centering-20260514.nc
-      global_stds_path: /climate-default/2025-09-25-downscaling-data-X-SHiELD-AMIP-downscaling/stats/3km/scaling-full-field-20260514.nc
-  num_diffusion_generation_steps: 4
+      global_means_path: /climate-default/2025-09-25-downscaling-data-X-SHiELD-AMIP-downscaling/stats/3km/centering-20260206.nc
+      global_stds_path: /climate-default/2025-09-25-downscaling-data-X-SHiELD-AMIP-downscaling/stats/3km/scaling-full-field-20260206.nc
+  num_diffusion_generation_steps: 18
   churn: 0.0
   training_noise_distribution:
     p_min: 200
-    p_max: 1000.0
+    p_max: 2000.0
   predict_residual: true
-  sigma_max: 1000.0
+  sigma_max: 2000.0
   sigma_min: 200
   use_fine_topography: true
 optimization:
@@ -140,7 +146,7 @@ validation_data:
   drop_last: true
 coarse_patch_extent_lat: 16
 coarse_patch_extent_lon: 16
-max_epochs: 300
+max_epochs: 100
 validate_interval: 10
 experiment_dir: /results
 save_checkpoints: false
